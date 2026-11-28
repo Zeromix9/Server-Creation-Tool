@@ -1,0 +1,11 @@
+Add fields for SteamBranch (e.g., public, beta, experimental) and optional SteamBranchPassword. 
+
+Pull list of branches/betas and other info using SteamKit2
+
+Store state of custom controls and other setting values in a structure accesible to functions and actions. (in /settings/<codename>_<instance>_settings.json)
+
+pass state of custom checkboxes to actions and functions when clicked
+
+add conditional actions with branches. (in makeserver tool first)
+
+pass messagebox show function to LUA context

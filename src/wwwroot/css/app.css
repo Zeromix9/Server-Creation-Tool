@@ -1,0 +1,3374 @@
+:root {
+    --bg-window: #1b2838;
+    --border-frame: #141d26;
+    --text-primary: #cbd5e1;
+    --text-highlight: #ffffff;
+    --text-secondary: #94a3b8;
+    --text-teal: #00c0c0;
+    --text-green: #00c000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body, #app {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0b141f;
+    color: var(--text-primary);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+}
+
+/* Outer Window Frame */
+.sct-window-frame {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background-color: #24324c;
+    background-image: url('../img/ui/7cs9Ed_gradient1RESIZED1.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #09131c, 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* WinForms Authentic Titlebar (panel1) */
+.sct-titlebar {
+    height: 28px;
+    background-color: #1b2838;
+    background-image: url('../img/ui/panel1.BackgroundImage.png');
+    background-size: 100% 378px;
+    background-position: top left;
+    background-repeat: no-repeat;
+    border-top: 1px solid #1a5692;
+    border-bottom: 1px solid #070e17;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    flex-shrink: 0;
+    cursor: default;
+    position: relative;
+}
+
+.sct-titlebar-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: default;
+}
+
+.sct-titlebar-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    image-rendering: auto;
+}
+
+.sct-about-titlebar-icon,
+.sct-about-window .sct-titlebar-icon {
+    width: 16px;
+    height: 16px;
+    margin-left: 2px;
+    margin-right: 2px;
+    object-fit: contain;
+    image-rendering: auto;
+}
+
+.sct-modal-titlebar-icon,
+.sct-modal-window .sct-titlebar-icon {
+    width: 18px;
+    height: 18px;
+    margin-left: 1px;
+    margin-right: 1px;
+    object-fit: contain;
+    image-rendering: auto;
+}
+
+.sct-titlebar-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    letter-spacing: 0.2px;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Legacy WinForms Titlebar Task Indicator & Progress Bar */
+.sct-titlebar-task {
+    position: absolute;
+    left: 254px;
+    top: 1px;
+    height: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.sct-titlebar-task-top {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 12px;
+}
+
+.sct-titlebar-task-lbl {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 8.25pt;
+    font-weight: 700;
+    color: #80ff80;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.75);
+}
+
+.sct-titlebar-task-msg {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 8.25pt;
+    font-weight: 400;
+    color: #e3e3e3;
+    white-space: nowrap;
+    max-width: 460px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.75);
+}
+
+.sct-titlebar-task-bottom {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 5px;
+    line-height: 10px;
+}
+
+.sct-titlebar-task-prog {
+    width: 91px;
+    height: 10px;
+    background-color: #e6e6e6;
+    border: 1px solid #bcbcbc;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.sct-titlebar-task-prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(180deg, #37d959 0%, #06b025 55%, #059b20 100%);
+    transition: width 0.12s linear;
+}
+
+.sct-titlebar-task-prog.marquee .sct-titlebar-task-prog-fill {
+    width: 34% !important;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    transition: none;
+    animation: sct-task-marquee 1.15s infinite linear;
+}
+
+@keyframes sct-task-marquee {
+    0% {
+        left: -35%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+.sct-titlebar-task-extra {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 8.25pt;
+    font-weight: 400;
+    color: #e3e3e3;
+    white-space: nowrap;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.75);
+}
+
+.sct-titlebar-task-cancel {
+    pointer-events: auto;
+    -webkit-app-region: no-drag;
+    margin-left: 4px;
+    height: 14px;
+    padding: 0 6px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 7.5pt;
+    line-height: 12px;
+    color: #fee2e2;
+    background-color: #7f1d1d;
+    border: 1px solid #b91c1c;
+    cursor: pointer;
+}
+
+.sct-titlebar-task-cancel:hover:not(:disabled) {
+    background-color: #991b1b;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+.sct-titlebar-task-cancel:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.sct-titlebar-controls {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-right: 6px;
+    height: 100%;
+}
+
+/* Authentic WinForms Minimize and Close Buttons */
+.sct-win-btn {
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    background-color: transparent;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0;
+    outline: none;
+    transition: filter 0.1s;
+}
+
+.sct-win-btn-min {
+    width: 18px;
+    height: 14px;
+    background-image: url('../img/icons/minimizeNormal.png');
+}
+
+.sct-win-btn-min:hover {
+    background-image: url('../img/icons/minimizeHover.png');
+}
+
+.sct-win-btn-min:active {
+    background-image: url('../img/icons/minimizeDown.png');
+}
+
+.sct-win-btn-close {
+    width: 18px;
+    height: 14px;
+    background-image: url('../img/icons/btn3.png');
+}
+
+.sct-win-btn-close:hover {
+    background-image: url('../img/icons/btn3Hover1.png');
+}
+
+.sct-win-btn-close:active {
+    background-image: url('../img/icons/btn.png');
+}
+
+/* Main Middle Frame with WinForms 10px Docked Gradient Borders */
+.sct-window-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    position: relative;
+    min-height: 0;
+}
+
+/* Left 10px Gradient Border (panel4) */
+.sct-border-left {
+    width: 10px;
+    background-image: url('../img/ui/panel4.BackgroundImage.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+/* Right 10px Gradient Border (panel3) */
+.sct-border-right {
+    width: 10px;
+    background-image: url('../img/ui/panel3.BackgroundImage.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+/* Bottom 10px Gradient Border (panel2) */
+.sct-border-bottom {
+    height: 10px;
+    background-image: url('../img/ui/panel2.BackgroundImage.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+}
+
+/* Center Client Area */
+.sct-client-area {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    min-width: 0;
+    position: relative;
+}
+
+.sct-main-content-wrapper {
+    width: 800px;
+    min-width: 800px;
+    max-width: 800px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    padding: 2px 4px 4px 4px;
+}
+
+/* Top Ribbon Bar (CSS styled) */
+.sct-ribbon-bar {
+    height: 42px;
+    background-color: rgba(35, 51, 76, 0.72);
+    border-radius: 4px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+    box-sizing: border-box;
+}
+
+.sct-ribbon-left {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.sct-ribbon-btn {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    height: 38px;
+    padding: 2px 7px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #cbd5e1;
+    font-size: 11px;
+    cursor: pointer;
+    line-height: 1.15;
+    text-align: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sct-ribbon-btn:hover {
+    background: #3b5477;
+    color: #ffffff;
+}
+
+.sct-ribbon-btn:active,
+.sct-ribbon-btn.active {
+    background: #586f96;
+    color: #ffffff;
+}
+
+.sct-ribbon-icon {
+    width: 21px;
+    height: 21px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sct-ribbon-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-right: 6px;
+    background: transparent;
+    border: none;
+}
+
+.sct-more-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #cbd5e1;
+    letter-spacing: 0.2px;
+    user-select: none;
+}
+
+.sct-more-btn {
+    width: 21px;
+    height: 20px;
+    background-color: transparent !important;
+    background-image: url('../img/icons/moreNormal.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    transition: filter 0.15s;
+}
+
+.sct-more-btn:hover {
+    background-color: transparent !important;
+    background-image: url('../img/icons/moreHover.png');
+}
+
+.sct-more-btn:active {
+    background-color: transparent !important;
+    background-image: url('../img/icons/morePressed.png');
+}
+
+.sct-more-btn.open {
+    background-color: transparent !important;
+    background-image: url('../img/icons/moreNormal180D.png');
+}
+
+.sct-more-btn.open:hover {
+    background-color: transparent !important;
+    background-image: url('../img/icons/moreHover180D.png');
+}
+
+.sct-more-btn.open:active {
+    background-color: transparent !important;
+    background-image: url('../img/icons/morePressed180D.png');
+}
+
+/* Workspace Canvas */
+.sct-workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+    gap: 8px;
+}
+
+/* Left Column */
+.sct-left-column {
+    width: 249px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+}
+
+.sct-search-box-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 2px;
+}
+
+.sct-search-label {
+    font-size: 12px;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+.sct-search-textbox {
+    flex: 1;
+    height: 24px;
+    background: #273654;
+    border: 1px solid #5d7ca8;
+    border-radius: 0;
+    color: #f1f5f9;
+    padding: 0 6px;
+    font-size: 13px;
+    font-family: 'Segoe UI', sans-serif;
+    outline: none;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.sct-search-textbox:focus {
+    border-color: #8cb5eb;
+    background: #2d3e62;
+}
+
+.sct-fav-toggle-btn {
+    width: 26px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    transition: background-color 0.15s ease;
+}
+
+.sct-fav-toggle-btn:hover {
+    background-color: #3b5477;
+}
+
+.sct-fav-toggle-btn:active {
+    background-color: #4c6d9b;
+}
+
+.sct-fav-toggle-btn img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Server List Panel (CSS styled - semi-transparent rounded container matching original) */
+.sct-server-panel-container {
+    flex: 1;
+    background-color: rgba(38, 54, 81, 0.73);
+    border-radius: 4px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.sct-list-item-welcome {
+    width: 100%;
+    height: 36px;
+    background: transparent;
+    border: 1px solid transparent;
+    margin: 0;
+    color: #00c0c0;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.sct-list-item-welcome:hover {
+    background: #364c72;
+    color: #5eead4;
+}
+
+.sct-list-item-welcome.active {
+    background: #364c72;
+    border-color: #7ea8d8;
+    color: #5eead4;
+}
+
+.sct-list-item-reload {
+    width: 100%;
+    height: 22px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #00c000;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 0 8px;
+    margin: 0;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sct-list-item-reload:hover {
+    background: #2a3d58;
+}
+
+.sct-list-item-reload:active,
+.sct-list-item-reload.pressed {
+    background-color: #00c000 !important;
+    border-color: #00e000 !important;
+    color: #ffffff !important;
+    transition: background-color 60ms linear, color 60ms linear;
+}
+
+.sct-list-item-reload:active .sct-reload-icon,
+.sct-list-item-reload.pressed .sct-reload-icon {
+    filter: brightness(0) invert(1);
+}
+
+.sct-reload-icon {
+    position: absolute;
+    right: 8px;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.sct-server-items-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-right: 2px;
+}
+
+.sct-list-item-srv {
+    width: 100%;
+    min-height: 22px;
+    height: 22px;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 0 8px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 11.5px;
+    color: #94a3b8;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sct-list-item-srv:hover {
+    background: #3b5477;
+    color: #cbd5e1;
+}
+
+/* Authentic WinForms Selected Highlight Box */
+.sct-list-item-srv.selected {
+    background: #364c72 !important;
+    border: 1px solid #94b4db !important;
+    color: #b4c2d4;
+}
+
+.sct-list-item-srv.installed,
+.sct-list-item-srv.installed:hover,
+.sct-list-item-srv.installed.selected {
+    color: #ffffff;
+}
+
+.sct-list-item-srv.running,
+.sct-list-item-srv.running:hover,
+.sct-list-item-srv.running.selected {
+    color: #4ade80;
+}
+
+.sct-srv-name {
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sct-star-icon-small {
+    position: absolute;
+    right: 6px;
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.sct-untrusted-icon-small {
+    position: absolute;
+    right: 8px;
+    width: 14px;
+    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sct-list-item-srv.untrusted .sct-star-icon-small {
+    right: 25px;
+}
+
+/* Right Column (CSS styled - semi-transparent rounded container matching original) */
+.sct-right-column {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.sct-main-srv-panel {
+    flex: 1;
+    background-color: rgba(38, 54, 81, 0.73);
+    border-radius: 4px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.sct-srv-header-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+
+.sct-instance-dropdown-btn {
+    height: 22px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0 7px 0 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #cbd5e1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    outline: none;
+    line-height: 22px;
+    box-sizing: border-box;
+    transition: background-color 130ms linear, color 130ms linear;
+}
+
+.sct-instance-dropdown-btn:hover {
+    background-color: #3b5477;
+    color: #ffffff;
+}
+
+.sct-instance-dropdown-btn:active,
+.sct-instance-dropdown-btn.active {
+    background-color: #4c6d9b;
+    color: #ffffff;
+}
+
+.sct-caret {
+    font-size: 8px;
+    color: #94a3b8;
+    margin-left: 2px;
+}
+
+.sct-instance-badge {
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.sct-instances-popup {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #363e54;
+    border: 1px solid #232938;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+    z-index: 1200;
+    min-width: 155px;
+    display: flex;
+    flex-direction: column;
+    padding: 3px;
+    box-sizing: border-box;
+    user-select: none;
+    gap: 0;
+}
+
+.sct-instance-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    min-height: 22px;
+    width: 100%;
+    margin: 0;
+    padding: 0 8px 0 5px;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #afbcc0;
+    text-align: left;
+    transition: background-color 0.1s ease, color 0.1s ease;
+    white-space: nowrap;
+}
+
+.sct-instance-option:hover {
+    background-color: #5a6069;
+    color: #ffffff;
+}
+
+.sct-instance-option:active,
+.sct-instance-option.active {
+    background-color: #4b525f;
+    color: #ffffff;
+}
+
+.sct-popup-divider {
+    height: 1px;
+    min-height: 1px;
+    width: 100%;
+    background-color: #696969;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Center Logo Area (Free space, no circular frame) */
+.sct-center-logo-area,
+.sct-center-avatar-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80px;
+    width: 100%;
+    margin: 2px 0;
+    overflow: hidden;
+}
+
+.sct-logo-img,
+.sct-avatar-img {
+    max-width: 95%;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Control Bar (CSS styled - matching original instBtnAndInfBar2) */
+.sct-control-bar-panel {
+    height: 40px;
+    background-color: rgba(46, 66, 96, 0.73);
+    border-radius: 4px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    padding: 4px 6px;
+    gap: 8px;
+    flex-shrink: 0;
+    margin: 0 4px 4px 4px;
+    box-sizing: border-box;
+}
+
+/* WinForms installSrvBtn (customSmoothBtn): 124x30, Segoe UI Semibold 11.25pt (not bold), Icon Left, Text Centered */
+.sct-srv-action-btn,
+.sct-start-srv-btn,
+.sct-install-srv-btn {
+    position: relative;
+    width: 124px;
+    height: 30px;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0;
+    user-select: none;
+    box-shadow: none;
+    transition: background-color 0.13s ease;
+}
+
+.sct-srv-btn-icon {
+    position: absolute;
+    left: 5px;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+/* Play triangle in Start button is 19x19 (medium size between 15px and 24px, matching start_img native dimensions) */
+.sct-srv-action-btn.state-start .sct-srv-btn-icon,
+.sct-srv-action-btn.state-starting .sct-srv-btn-icon,
+.sct-start-srv-btn .sct-srv-btn-icon {
+    width: 19px;
+    height: 19px;
+    left: 8px;
+}
+
+.sct-srv-action-btn.state-stop .sct-srv-btn-icon {
+    width: 19px;
+    height: 19px;
+    left: 8px;
+}
+
+.sct-srv-btn-text {
+    width: 100%;
+    text-align: center;
+    padding-left: 10px;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+/* State: Install (Plain DodgerBlue #1e90ff, hover/press #4aa4ff) */
+.sct-srv-action-btn.state-install,
+.sct-install-srv-btn {
+    background-color: #1e90ff;
+}
+
+.sct-srv-action-btn.state-install:hover,
+.sct-srv-action-btn.state-install:active,
+.sct-install-srv-btn:hover,
+.sct-install-srv-btn:active {
+    background-color: #4aa4ff;
+}
+
+/* State: Start (Color.FromArgb(41, 184, 69) #29b845, hover/press Color.FromArgb(89, 204, 42) #59cc2a) */
+.sct-srv-action-btn.state-start,
+.sct-start-srv-btn {
+    background-color: #29b845;
+}
+
+.sct-srv-action-btn.state-start:hover,
+.sct-srv-action-btn.state-start:active,
+.sct-start-srv-btn:hover,
+.sct-start-srv-btn:active {
+    background-color: #59cc2a;
+}
+
+/* State: Starting (Color.FromArgb(42, 199, 73) #2ac749, hover #59cc2a) */
+.sct-srv-action-btn.state-starting {
+    background-color: #2ac749;
+    cursor: not-allowed;
+}
+
+/* State: Stop (Color.FromArgb(222, 45, 35) #de2d23, hover/press Color.FromArgb(247, 50, 40) #f73228) */
+.sct-srv-action-btn.state-stop {
+    background-color: #de2d23;
+}
+
+.sct-srv-action-btn.state-stop:hover,
+.sct-srv-action-btn.state-stop:active {
+    background-color: #f73228;
+}
+
+.sct-srv-action-btn:disabled,
+.sct-instance-dropdown-btn:disabled,
+.sct-quick-icon-btn:disabled,
+.sct-tab-btn:disabled,
+.sct-side-btn:disabled,
+.sct-list-item-reload:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.sct-size-display {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    line-height: 1.15;
+}
+
+.sct-size-lbl-top {
+    font-size: 10px;
+    font-weight: 700;
+    color: #e0e8f0;
+    text-align: center;
+}
+
+.sct-size-lbl-val {
+    font-size: 11px;
+    font-weight: 600;
+    color: #b0c4de;
+    text-align: center;
+}
+
+.sct-quick-buttons {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.sct-quick-icon-btn {
+    width: 28px;
+    height: 27px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.1s;
+}
+
+.sct-quick-icon-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.sct-quick-icon-btn:hover {
+    background-color: #3b5477;
+}
+
+.sct-quick-icon-btn:active {
+    background-color: #4c6d9b;
+}
+
+/* Lower Two Panels: -Extra- and -Actions- */
+.sct-lower-panels-row {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    min-height: 0;
+    margin: 0 4px 4px 4px;
+}
+
+.sct-sub-panel {
+    flex: 1;
+    background-color: rgba(46, 66, 96, 0.73);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    padding: 1px 0 0 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.sct-extra-panel,
+.sct-actions-panel {
+    background-color: rgba(46, 66, 96, 0.73);
+}
+
+.sct-sub-panel-title {
+    font-size: 9.25pt;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-weight: bold;
+    color: #e0e8f0;
+    height: 16px;
+    line-height: 16px;
+    padding: 1px 4px 0 4px;
+    margin: 0;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.sct-sub-panel-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.sct-action-link {
+    position: relative;
+    width: 100%;
+    height: 22px;
+    min-height: 22px;
+    max-height: 22px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    font-size: 8.5pt;
+    font-family: 'Segoe UI', sans-serif;
+    color: #cbd5e1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 22px;
+    user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sct-action-link:hover:not(:disabled) {
+    background-color: #3b5477;
+    color: #ffffff;
+}
+
+.sct-action-link:active:not(:disabled) {
+    background-color: #4c6d9b;
+    color: #ffffff;
+}
+
+.sct-action-link:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.sct-action-link-icon {
+    position: absolute;
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.sct-action-link-text {
+    width: 100%;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    padding: 0 4px;
+}
+
+.sct-action-link-icon + .sct-action-link-text {
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+.sct-caret-small {
+    font-size: 8px;
+    position: absolute;
+    right: 6px;
+    color: #cbd5e1;
+    pointer-events: none;
+}
+
+/* Welcome Screen (WinForms welcomePnl2.png) */
+.sct-welcome-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+}
+
+.sct-welcome-banner {
+    height: 87px;
+    background-color: rgba(38, 54, 81, 0.73);
+    border-radius: 4px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.sct-welcome-headline {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2dd4bf;
+    margin-bottom: 4px;
+}
+
+.sct-welcome-subtext {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+.sct-donate-row {
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+}
+
+.sct-donate-button {
+    width: 105px;
+    height: 29px;
+    background: url('../img/servers/donate_3.png') no-repeat center;
+    border: none;
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+
+.sct-donate-button:hover {
+    filter: brightness(1.15);
+}
+
+.sct-instructions-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 110px;
+}
+
+.sct-instructions-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+}
+
+.sct-instructions-text-area {
+    flex: 1;
+    background: #1f2c42;
+    border: 1px solid #16202e;
+    border-radius: 2px;
+    padding: 8px 10px;
+    overflow-y: auto;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+/* MORE Sidebar Panel (WinForms extraPnl.png) */
+.sct-more-sidebar-panel {
+    width: 109px;
+    min-width: 109px;
+    max-width: 109px;
+    flex-shrink: 0;
+    background-color: rgba(46, 66, 96, 0.73);
+    border-radius: 4px;
+    border: none;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.sct-side-btn {
+    position: relative;
+    width: 100%;
+    min-height: 38px;
+    height: 38px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 8.5pt;
+    font-family: 'Segoe UI', sans-serif;
+    color: #cbd5e1;
+    line-height: 1.15;
+    text-align: center;
+    user-select: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sct-side-btn:hover {
+    background-color: #3b5477;
+    color: #ffffff;
+}
+
+.sct-side-btn:active,
+.sct-side-btn.active {
+    background-color: #4c6d9b;
+    color: #ffffff;
+}
+
+.sct-side-btn-icon {
+    position: absolute;
+    left: 6px;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.sct-side-btn-text,
+.sct-side-btn span {
+    width: 100%;
+    text-align: center;
+    padding-left: 24px;
+    padding-right: 4px;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+/* Modals & Dialogs (Main Form Window Frame, Docked 10px Gradient Borders & Titlebar) */
+.sct-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.sct-modal-window {
+    width: 90%;
+    max-width: 440px;
+    height: auto;
+    max-height: 90vh;
+    background-color: #1e2b3e;
+    background-image: none;
+    box-shadow: 0 0 0 1px #09131c, 0 16px 48px rgba(0, 0, 0, 0.85);
+    border: none;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.sct-modal-window.sct-modal-msgbox {
+    width: 440px;
+    max-width: 92vw;
+}
+
+.sct-modal-window.sct-modal-settings {
+    width: 500px;
+    max-width: 92vw;
+}
+
+.sct-modal-window.sct-modal-guide {
+    width: 580px;
+    max-width: 94vw;
+}
+
+.sct-modal-window.sct-modal-editsettings {
+    width: 480px;
+    max-width: 92vw;
+}
+
+.sct-modal-window.sct-modal-steamcmd {
+    width: 440px;
+    max-width: 90vw;
+}
+
+.sct-modal-window.sct-modal-launch {
+    width: 410px;
+    max-width: 92vw;
+}
+
+.sct-launch-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+}
+
+.sct-launch-subtitle {
+    font-size: 12px;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+.sct-launch-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+    background-color: #1a2639;
+    border: 1px solid #2d3f58;
+    padding: 8px;
+}
+
+.sct-launch-option-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    background-color: #273752;
+    border: 1px solid #3c5175;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.sct-launch-option-row:hover {
+    background-color: #314669;
+    border-color: #536e9c;
+}
+
+.sct-launch-option-row.selected {
+    background-color: #2f4d78;
+    border-color: #38bdf8;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.sct-launch-option-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.sct-launch-option-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f1f5f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sct-launch-option-sub {
+    font-size: 10.5px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sct-launch-default-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 7px;
+    background-color: rgba(15, 23, 42, 0.45);
+    border: 1px solid #3b4f6e;
+    color: #cbd5e1;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.sct-launch-default-radio:hover {
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.sct-launch-default-radio input[type='radio'] {
+    margin: 0;
+    accent-color: #38bdf8;
+    cursor: pointer;
+}
+
+.sct-modal-footer .sct-btn-play {
+    background-color: #29b845;
+    border-color: #35d154;
+    color: #ffffff;
+}
+
+.sct-modal-footer .sct-btn-play:hover {
+    background-color: #59cc2a;
+}
+
+.sct-modal-window.sct-modal-about-fallback {
+    width: 500px;
+    max-width: 92vw;
+}
+
+.sct-modal-window.sct-modal-faq {
+    width: 560px;
+    max-width: 94vw;
+}
+
+.sct-faq-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sct-modal-faq .sct-faq-body {
+    max-height: 430px;
+}
+
+.sct-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sct-faq-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sct-faq-question {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e6eef7;
+}
+
+.sct-faq-arrow {
+    color: #9bd6fc;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.sct-faq-q-text {
+    text-decoration: underline;
+}
+
+.sct-faq-answer {
+    white-space: pre-wrap;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    padding-left: 18px;
+}
+
+.sct-faq-help {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid #2d3f58;
+    font-size: 12px;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sct-faq-links {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    font-size: 14px;
+}
+
+.sct-link {
+    color: #5bc0ff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.sct-link:hover {
+    color: #9bd6fc;
+}
+
+@keyframes sct-modal-flash-anim {
+    0% {
+        box-shadow: 0 0 0 1px #09131c, 0 16px 48px rgba(0, 0, 0, 0.85);
+    }
+    8%, 28% {
+        box-shadow: 0 0 0 1px #9bd6fc, 0 16px 48px rgba(0, 0, 0, 0.85);
+    }
+    38%, 52% {
+        box-shadow: 0 0 0 1px #09131c, 0 16px 48px rgba(0, 0, 0, 0.85);
+    }
+    62%, 82% {
+        box-shadow: 0 0 0 1px #9bd6fc, 0 16px 48px rgba(0, 0, 0, 0.85);
+    }
+    92%, 100% {
+        box-shadow: 0 0 0 1px #09131c, 0 16px 48px rgba(0, 0, 0, 0.85);
+    }
+}
+
+.sct-modal-flash {
+    animation: sct-modal-flash-anim 0.38s ease-in-out;
+}
+
+.sct-modal-client {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background-color: transparent;
+    overflow: hidden;
+}
+
+.sct-modal-body {
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #cbd5e1;
+}
+
+.sct-msgbox-body {
+    padding: 16px 18px;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+}
+
+.sct-msgbox-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.sct-msgbox-icon {
+    font-size: 30px;
+    line-height: 1;
+    flex-shrink: 0;
+    user-select: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+.sct-msgbox-text {
+    flex: 1;
+    white-space: pre-wrap;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    word-break: break-word;
+}
+
+.sct-modal-footer {
+    padding: 8px 12px;
+    background-color: #16202e;
+    background-image: none;
+    border-top: 1px solid #121a26;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.sct-modal-footer .sct-btn {
+    min-width: 80px;
+    height: 24px;
+    padding: 0 14px;
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sct-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.sct-input {
+    background: #141c28;
+    border: 1px solid #2d3f58;
+    border-radius: 0;
+    padding: 4px 6px;
+    color: #f1f5f9;
+    font-size: 12px;
+    outline: none;
+}
+
+.sct-input:focus {
+    border-color: #38bdf8;
+}
+
+/* Authentic WinForms customSmoothBtn Styling & Transitions for Dialogs and Non-Main Forms:
+   Background is rgb(58, 69, 89) (#3a4559).
+   Completely square borders (border-radius: 0).
+   Smoothly transitions background and border on hover/active. */
+.sct-btn {
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    padding: 4px 12px;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    transition: background-color 130ms linear, border-color 130ms linear, color 130ms linear, transform 60ms ease;
+}
+
+.sct-btn:hover {
+    background-color: #485873;
+    border-color: #5d7398;
+    color: #ffffff;
+    transition: background-color 130ms linear, border-color 130ms linear, color 130ms linear;
+}
+
+.sct-btn:active {
+    background-color: #4c6d9b;
+    border-color: #6389bd;
+    color: #ffffff;
+    transform: translateY(1px);
+    transition: background-color 60ms linear, border-color 60ms linear, color 60ms linear, transform 60ms ease;
+}
+
+.sct-btn-primary {
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    color: #e2e8f0;
+    box-shadow: none;
+    transition: background-color 130ms linear, border-color 130ms linear, color 130ms linear, transform 60ms ease;
+}
+
+.sct-btn-primary:hover {
+    background-color: #485873;
+    border-color: #5d7398;
+    color: #ffffff;
+    transition: background-color 130ms linear, border-color 130ms linear, color 130ms linear;
+}
+
+.sct-btn-primary:active {
+    background-color: #4c6d9b;
+    border-color: #6389bd;
+    color: #ffffff;
+    transform: translateY(1px);
+    transition: background-color 60ms linear, border-color 60ms linear, color 60ms linear, transform 60ms ease;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a2638;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #324765;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #47648e;
+}
+
+/* ==========================================================================
+   About Window (Main Form Titlebar Style + Main Form Border Look & Modern Theme)
+   ========================================================================== */
+.sct-about-window {
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background-color: #1e2b3e;
+    background-image: none;
+    box-shadow: 0 0 0 1px #09131c, 0 10px 30px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    user-select: none;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border: none;
+    border-radius: 0;
+}
+
+.sct-about-client {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    background: radial-gradient(circle at 50% 0%, #1e2a3a 0%, #131922 100%);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 10px 12px 10px 12px;
+    overflow: hidden;
+    gap: 8px;
+}
+
+/* Header section with author info and developers */
+.sct-about-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(22, 32, 46, 0.75);
+    border: 1px solid #24354a;
+    border-radius: 4px;
+    padding: 10px 14px;
+    flex-shrink: 0;
+}
+
+.sct-about-author-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.sct-about-creator-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.sct-about-highlight {
+    font-weight: 700;
+    color: #66c0f4;
+}
+
+.sct-about-links-row {
+    display: flex;
+    gap: 8px;
+}
+
+.sct-about-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: background-color 130ms linear, border-color 130ms linear, color 130ms linear, transform 60ms ease;
+}
+
+.sct-about-link-btn:hover {
+    background-color: #485873;
+    border-color: #5d7398;
+    color: #ffffff;
+}
+
+.sct-about-link-btn:active {
+    background-color: #4c6d9b;
+    border-color: #6389bd;
+    color: #ffffff;
+    transform: translateY(1px);
+}
+
+.sct-link-icon {
+    font-size: 11px;
+}
+
+.sct-about-divider {
+    width: 1px;
+    height: 38px;
+    background: #2a3c54;
+    margin: 0 12px;
+    flex-shrink: 0;
+}
+
+.sct-about-devs-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.sct-about-section-subtitle {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #8da4be;
+}
+
+.sct-about-devs-row {
+    font-size: 12px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.sct-about-dev-name {
+    color: #e2e8f0;
+}
+
+.sct-about-dev-sep {
+    color: #64748b;
+    margin-right: 2px;
+}
+
+.sct-about-dev-link {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #66c0f4;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.15s ease;
+}
+
+.sct-about-dev-link:hover {
+    color: #ffffff;
+}
+
+/* Changelog Section */
+.sct-about-changelog-section {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 6px;
+}
+
+.sct-about-changelog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px;
+}
+
+.sct-about-changelog-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #94a3b8;
+}
+
+.sct-about-badge {
+    background: #20354b;
+    border: 1px solid #38597c;
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #66c0f4;
+}
+
+.sct-about-changelog-box {
+    flex: 1;
+    background: #111720;
+    border: 1px solid #233448;
+    border-radius: 4px;
+    overflow-y: auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sct-about-changelog-box::-webkit-scrollbar {
+    width: 7px;
+}
+
+.sct-about-changelog-box::-webkit-scrollbar-track {
+    background: #0f151d;
+}
+
+.sct-about-changelog-box::-webkit-scrollbar-thumb {
+    background: #273a50;
+    border-radius: 3px;
+}
+
+.sct-about-changelog-box::-webkit-scrollbar-thumb:hover {
+    background: #3a5778;
+}
+
+.sct-changelog-card {
+    background: rgba(26, 38, 54, 0.45);
+    border: 1px solid #1e2c3d;
+    border-radius: 3px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sct-changelog-card-header {
+    font-size: 12px;
+    font-weight: 700;
+    color: #66c0f4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sct-changelog-card-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #c7d5e0;
+}
+
+.sct-changelog-card-list li {
+    margin-bottom: 2px;
+}
+
+.sct-changelog-card-list li::marker {
+    color: #4b6b94;
+}
+
+/* ==========================================================================
+   Option A: Compact Hero Header, Primary Action Bar, Args, & Unified Tools
+   ========================================================================== */
+.sct-hero-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    margin: 4px 4px 2px 4px;
+    background: rgba(22, 32, 46, 0.75);
+    border: 1px solid #28374d;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.sct-hero-thumb-box {
+    width: 80px;
+    height: 74px;
+    background: #131b26;
+    border: 1px solid #233145;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 3px;
+    box-sizing: border-box;
+}
+
+.sct-hero-thumb-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.sct-hero-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sct-hero-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+.sct-hero-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f1f5f9;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sct-hero-inst-pill {
+    background: #1a2738;
+    border: 1px solid #2d425f;
+    border-radius: 0;
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    outline: none;
+    transition: all 0.12s;
+    user-select: none;
+}
+
+.sct-hero-inst-pill:hover,
+.sct-hero-inst-pill.active {
+    background: #253750;
+    color: #ffffff;
+    border-color: #38bdf8;
+}
+
+.sct-hero-pills-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    line-height: 1;
+}
+
+.sct-status-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border-radius: 0;
+}
+
+.sct-status-pill.state-running {
+    background: rgba(34, 197, 94, 0.18);
+    color: #4ade80;
+    border: 1px solid #22c55e;
+}
+
+.sct-status-pill.state-installed {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid #0284c7;
+}
+
+.sct-status-pill.state-uninstalled {
+    background: rgba(148, 163, 184, 0.12);
+    color: #94a3b8;
+    border: 1px solid #475569;
+}
+
+.sct-appid-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 5px;
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+    border: 1px solid #9333ea;
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.sct-address-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: #cbd5e1;
+    background: #141c28;
+    border: 1px solid #2d3f58;
+    border-radius: 0;
+    padding: 2px 6px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.12s;
+}
+
+.sct-address-pill:hover {
+    background: #23344d;
+    color: #ffffff;
+    border-color: #38bdf8;
+}
+
+.sct-meta-stat {
+    font-size: 10px;
+    color: #8899aa;
+    white-space: nowrap;
+}
+
+.sct-hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* Primary Actions Bar */
+.sct-primary-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    margin: 2px 4px;
+    background: rgba(22, 32, 46, 0.7);
+    border: 1px solid #25374e;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.sct-bar-btn {
+    height: 30px;
+    padding: 0 10px;
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #e2e8f0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    outline: none;
+    user-select: none;
+    transition: background-color 130ms, border-color 130ms, color 130ms;
+}
+
+.sct-bar-btn:hover:not(:disabled) {
+    background-color: #485873;
+    border-color: #5d7398;
+    color: #ffffff;
+}
+
+.sct-bar-btn:active:not(:disabled),
+.sct-bar-btn.active {
+    background-color: #4c6d9b;
+    border-color: #6389bd;
+    color: #ffffff;
+}
+
+.sct-bar-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sct-bar-btn-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+/* Option B: Authentic WinForms Tabbed Workspace (Sharp Rectangular Tab & Content) */
+.sct-tab-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 0;
+    margin: 2px 4px 0 4px;
+    background: transparent;
+    border-bottom: 1px solid #4a5873;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.sct-tab-btn {
+    height: 24px;
+    background-color: rgba(38, 54, 81, 0.6);
+    border: 1px solid #45556f;
+    border-bottom: none;
+    border-radius: 0; /* Sharp corner rectangle */
+    color: #cbd5e1;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.75pt;
+    font-weight: 600;
+    padding: 0 7px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+    position: relative;
+}
+
+.sct-tab-btn:hover {
+    background-color: #364c72;
+    border-color: #586c8a;
+    color: #ffffff;
+}
+
+.sct-tab-btn.active {
+    background-color: #2b3d5a;
+    border: 1px solid #4a5873;
+    border-bottom: none;
+    border-radius: 0; /* Sharp corner rectangle */
+    color: #ffffff;
+    font-weight: bold;
+    z-index: 5;
+    height: 25px;
+    margin-bottom: -1px;
+}
+
+.sct-tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #2b3d5a;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.sct-tab-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sct-tab-content {
+    flex: 1;
+    min-height: 0;
+    background-color: #2b3d5a;
+    border: 1px solid #4a5873;
+    border-top: none;
+    border-radius: 0; /* Sharp corner rectangle */
+    box-shadow: none;
+    margin: 0 4px 4px 4px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.sct-tab-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-height: 0;
+}
+
+.sct-tab-pane .sct-primary-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.sct-bar-btn {
+    flex: 1;
+    height: 26px;
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    color: #ffffff;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.75pt;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 6px;
+    outline: none;
+    user-select: none;
+    transition: background-color 130ms, border-color 130ms;
+}
+
+.sct-bar-btn:hover:not(:disabled) {
+    background-color: #485873;
+    border-color: #5d7398;
+    color: #ffffff;
+}
+
+.sct-bar-btn:active:not(:disabled) {
+    background-color: #4c6d9b;
+    border-color: #6389bd;
+    transform: translateY(1px);
+}
+
+.sct-bar-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sct-bar-btn-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Tab 1: General View Elements */
+.sct-general-status-card {
+    background: rgba(30, 42, 60, 0.45);
+    border: 1px solid #3c4c64;
+    box-shadow: none;
+    padding: 3px 10px 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sct-card-section-title {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-size: 9.25pt;
+    font-weight: bold;
+    line-height: 1.1;
+    color: #e0e8f0;
+    text-align: center;
+    border-bottom: 1px solid #3c4c64;
+    padding-bottom: 2px;
+    user-select: none;
+    margin: 0;
+}
+
+.sct-status-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+}
+
+.sct-meta-entry {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8.75pt;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.sct-meta-entry.full-span {
+    grid-column: 1 / -1;
+}
+
+.sct-entry-label {
+    color: #afbcc0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sct-entry-value {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sct-entry-value.path {
+    color: #00c0c0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.75pt;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Tab 2: Tools & Maintenance */
+.sct-tools-section-card {
+    background: rgba(30, 42, 60, 0.45);
+    border: 1px solid #3c4c64;
+    box-shadow: none;
+    padding: 3px 10px 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sct-tools-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.sct-tools-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.sct-tools-section-card .sct-tool-btn {
+    height: 25px;
+    min-height: 25px;
+    padding: 0 8px;
+    font-size: 8.75pt;
+}
+
+.sct-tools-section-card .sct-tool-btn-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.sct-tab-pane .sct-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 28px;
+    gap: 6px;
+    padding: 2px 0;
+}
+
+.sct-tool-btn {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 8px;
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    color: #e2e8f0;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.75pt;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transition: background-color 130ms, border-color 130ms, color 130ms, transform 60ms;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.sct-tool-btn:hover:not(:disabled) {
+    background-color: #485873;
+    border-color: #5d7398;
+    color: #ffffff;
+}
+
+.sct-tool-btn:active:not(:disabled) {
+    background-color: #4c6d9b;
+    border-color: #6389bd;
+    color: #ffffff;
+    transform: translateY(1px);
+}
+
+.sct-tool-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sct-tool-btn-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sct-tool-btn-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Tab 3: Automation & Watchdog Cards */
+.sct-auto-card {
+    background: rgba(30, 42, 60, 0.45);
+    border: 1px solid #3c4c64;
+    box-shadow: none;
+    padding: 3px 10px 5px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sct-auto-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sct-check-title {
+    font-size: 8.75pt;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.sct-auto-hint {
+    font-size: 8.25pt;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #94a3b8;
+    padding-left: 19px;
+    line-height: 1.25;
+}
+
+.sct-auto-row-split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.sct-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8.75pt;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #cbd5e1;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sct-checkbox-label:hover {
+    color: #ffffff;
+}
+
+.sct-win-checkbox {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.sct-auto-field-label {
+    font-size: 8.75pt;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #afbcc0;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sct-auto-select {
+    height: 22px;
+    background: #273654;
+    border: 1px solid #5d7ca8;
+    border-radius: 0;
+    color: #f1f5f9;
+    padding: 0 4px;
+    font-size: 8.75pt;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    outline: none;
+    cursor: pointer;
+}
+
+.sct-auto-select:focus {
+    border-color: #7da0cf;
+    background: #2c3e60;
+}
+
+.sct-auto-select:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Tab 1: Terminal Output Box */
+.sct-terminal-wrapper {
+    position: relative;
+    flex: 1;
+    min-height: 74px;
+    display: flex;
+    box-sizing: border-box;
+}
+
+.sct-terminal-wrapper.expanded {
+    min-height: 0;
+}
+
+.sct-terminal-output {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    background: rgba(13, 19, 28, 0.85);
+    border: 1px solid #3c4c64;
+    border-radius: 0;
+    color: #d1e3f8;
+    font-family: 'Consolas', 'Cascadia Mono', 'Courier New', monospace;
+    font-size: 8.25pt;
+    line-height: 1.35;
+    padding: 6px 32px 6px 8px;
+    resize: none;
+    outline: none;
+    overflow-y: auto;
+    user-select: text;
+    -webkit-user-select: text;
+    box-sizing: border-box;
+}
+
+.sct-terminal-output::placeholder {
+    color: #64748b;
+}
+
+.sct-terminal-output:focus {
+    border-color: #5d7398;
+}
+
+.sct-terminal-expand-btn {
+    position: absolute;
+    top: 4px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(43, 61, 90, 0.9);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    color: #cbd5e1;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: background-color 120ms, border-color 120ms, color 120ms;
+    z-index: 2;
+}
+
+.sct-terminal-expand-btn:hover {
+    background: #485873;
+    border-color: #7c97c4;
+    color: #ffffff;
+}
+
+.sct-terminal-expand-btn:active {
+    background: #4c6d9b;
+    transform: translateY(1px);
+}
+
+/* Tab: Settings & Configs */
+.sct-settings-card {
+    background: rgba(30, 42, 60, 0.45);
+    border: 1px solid #3c4c64;
+    box-shadow: none;
+    padding: 3px 10px 6px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sct-config-files-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sct-config-files-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.sct-config-file-row-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    height: 28px;
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    color: #ffffff;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.75pt;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    text-align: left;
+    transition: background-color 130ms, border-color 130ms;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.sct-config-file-row-btn:hover {
+    background-color: #485873;
+    border-color: #5d7398;
+}
+
+.sct-config-file-row-btn:active {
+    background-color: #4c6d9b;
+    border-color: #6389bd;
+    transform: translateY(1px);
+}
+
+.sct-config-file-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.sct-config-file-name {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sct-config-file-action {
+    font-size: 8pt;
+    color: #94a3b8;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.sct-config-file-row-btn:hover .sct-config-file-action {
+    color: #38bdf8;
+}
+
+.sct-config-actions-row {
+    display: flex;
+    gap: 6px;
+}
+
+.sct-config-actions-row .sct-tool-btn {
+    flex: 1;
+    height: 26px;
+    justify-content: center;
+}
+
+.sct-settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sct-settings-checkboxes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+}
+
+.sct-settings-fields-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-top: 1px solid #3c4c64;
+    padding-top: 6px;
+}
+
+.sct-settings-field-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sct-settings-field-row .sct-auto-field-label {
+    width: 120px;
+    flex-shrink: 0;
+}
+
+.sct-settings-input {
+    flex: 1;
+    height: 22px;
+    background: #273654;
+    border: 1px solid #5d7ca8;
+    border-radius: 0;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.75pt;
+    padding: 0 6px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.sct-settings-input:focus {
+    border-color: #7da0cf;
+    background: #2c3e60;
+}
+
+.sct-settings-mini-btn {
+    height: 22px;
+    padding: 0 8px;
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    border-radius: 0;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    white-space: nowrap;
+    transition: background-color 130ms, border-color 130ms;
+}
+
+.sct-settings-mini-btn:hover {
+    background-color: #485873;
+    border-color: #5d7398;
+}
+
+.sct-settings-mini-btn:active {
+    background-color: #4c6d9b;
+    border-color: #6389bd;
+}
+
+.sct-settings-buttons-bar {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 2px;
+    border-top: 1px solid #3c4c64;
+    padding-top: 6px;
+}
+
+.sct-settings-buttons-bar .sct-tool-btn {
+    height: 26px;
+    padding: 0 12px;
+    justify-content: center;
+}
+
+.sct-context-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1100;
+    background: transparent;
+}
+
+.sct-custom-context-menu {
+    position: absolute;
+    background-color: #363e54; /* WinForms Color.FromArgb(54, 62, 84) */
+    border: 1px solid #232938;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+    padding: 3px;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    min-width: 135px;
+    max-height: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    user-select: none;
+    gap: 0;
+}
+
+.sct-context-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 22px;
+    min-height: 22px;
+    width: 100%;
+    margin: 0;
+    padding: 0 8px 0 5px;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    cursor: pointer;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #afbcc0; /* WinForms Color.FromArgb(175, 188, 192) */
+    text-align: left;
+    transition: background-color 0.1s ease, color 0.1s ease;
+    white-space: nowrap;
+}
+
+.sct-context-menu-item:hover {
+    background-color: #5a6069; /* WinForms Color.FromArgb(90, 96, 105) */
+    color: #ffffff;
+}
+
+.sct-context-menu-item:active,
+.sct-context-menu-item.selected {
+    background-color: #4b525f;
+    color: #ffffff;
+}
+
+.sct-context-menu-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.sct-context-menu-separator {
+    height: 1px;
+    min-height: 1px;
+    width: 100%;
+    background-color: #696969; /* WinForms lineSeparator Color.FromArgb(105, 105, 105) */
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.sct-tools-section-card,
+.sct-settings-card,
+.sct-auto-card {
+    flex-shrink: 0;
+}
+
+.sct-settings-card.is-disabled {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* CustomContainers & CustomControls grid (SchemaVersion 2) */
+.sct-custom-grid {
+    display: grid;
+    gap: 6px;
+    align-items: stretch;
+}
+
+.sct-custom-ctrl-btn {
+    width: 100%;
+    height: 25px;
+    min-height: 25px;
+    padding: 0 8px;
+    font-size: 8.75pt;
+}
+
+.sct-custom-ctrl-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 25px;
+    min-height: 25px;
+    padding: 0 4px;
+    color: #cbd5e1;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.75pt;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.sct-custom-ctrl-checkbox:hover {
+    color: #ffffff;
+}
+
+.sct-custom-dropdown-wrap {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+.sct-custom-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background-color: #273654;
+    border: 1px solid #5d7ca8;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    padding: 2px;
+    gap: 2px;
+}
+
+.sct-custom-dropdown-item {
+    height: 25px;
+    padding: 0 8px;
+    background-color: rgb(58, 69, 89);
+    border: 1px solid #4a5873;
+    color: #e2e8f0;
+    font-family: 'Segoe UI Semibold', 'Segoe UI', Tahoma, sans-serif;
+    font-size: 8.75pt;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: background-color 130ms, border-color 130ms, color 130ms;
+}
+
+.sct-custom-dropdown-item:hover:not(:disabled) {
+    background-color: #485873;
+    border-color: #5d7398;
+    color: #ffffff;
+}
+
+/* Restore Backup Window (matches dark modal theme) */
+.sct-modal-window.sct-modal-restore-light {
+    width: 480px;
+    max-width: 92vw;
+}
+
+.sct-restore-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px 10px 14px;
+}
+
+.sct-restore-subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.sct-restore-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 240px;
+    max-height: 310px;
+    overflow-y: auto;
+    background-color: #1a2639;
+    border: 1px solid #2d3f58;
+    padding: 6px;
+}
+
+.sct-restore-empty {
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #94a3b8;
+}
+
+.sct-restore-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 8px;
+    background-color: #273752;
+    border: 1px solid #3c5175;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.sct-restore-item:hover {
+    background-color: #314669;
+    border-color: #536e9c;
+}
+
+.sct-restore-item.selected {
+    background-color: #2f4d78;
+    border-color: #38bdf8;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.sct-restore-item-main {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.sct-restore-item-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.sct-restore-item-meta {
+    font-size: 10.5px;
+    color: #94a3b8;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.sct-restore-footer {
+    justify-content: space-between;
+}
+
+.sct-restore-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sct-restore-footer .sct-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sct-btn-danger {
+    background-color: #7f1d1d;
+    border-color: #b91c1c;
+    color: #fee2e2;
+}
+
+.sct-btn-danger:hover:not(:disabled) {
+    background-color: #991b1b;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+.sct-restore-delete-confirm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 9px;
+    background-color: rgba(127, 29, 29, 0.35);
+    border: 1px solid #b91c1c;
+    font-size: 11.5px;
+    color: #fee2e2;
+}
+
+.sct-restore-delete-confirm-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sct-restore-delete-confirm-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.sct-restore-delete-error {
+    padding: 6px 8px;
+    background-color: rgba(127, 29, 29, 0.45);
+    border: 1px solid #ef4444;
+    font-size: 11px;
+    color: #fecaca;
+}
+
+.sct-settings-startup-list {
+    margin-top: 6px;
+    max-height: 115px;
+    overflow-y: auto;
+    background-color: #16202e;
+    border: 1px solid #2d3f58;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sct-settings-startup-empty {
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.sct-settings-startup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 6px;
+    background-color: #213047;
+    border: 1px solid #354a6b;
+}
+
+.sct-settings-startup-name {
+    font-size: 11.5px;
+    color: #e2e8f0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sct-settings-startup-remove {
+    padding: 2px 8px;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* Instance Settings subcontainer inside -Game Server- */
+.sct-subcontainer-card {
+    background: rgba(15, 23, 36, 0.45);
+    border: 1px solid #3c4c64;
+    padding: 4px 8px 7px 8px;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sct-subcontainer-title {
+    font-family: 'Segoe UI Semibold', 'Segoe UI', sans-serif;
+    font-size: 8.75pt;
+    font-weight: bold;
+    color: #cbd5e1;
+    border-bottom: 1px solid #3c4c64;
+    padding-bottom: 2px;
+    user-select: none;
+}
+
+.sct-instance-settings-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sct-instance-settings-row .sct-settings-input {
+    min-width: 0;
+    flex: 1;
+}
+
+.sct-instance-delete-btn {
+    height: 24px;
+    min-height: 24px;
+    padding: 0 10px;
+    flex-shrink: 0;
+}
+
+/* Running instance indicators */
+.sct-instance-running-rect {
+    margin-left: auto;
+    width: 10px;
+    height: 6px;
+    background-color: #22c55e;
+    border: 1px solid #4ade80;
+    flex-shrink: 0;
+}
+
+@keyframes sct-arrow-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    50% {
+        opacity: 0.35;
+        transform: translateX(3px);
+    }
+}
+
+.sct-running-arrow-pulse {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+    font-size: 11px;
+    line-height: 1;
+    color: #4ade80;
+    text-shadow: 0 0 6px rgba(74, 222, 128, 0.65);
+    animation: sct-arrow-pulse 1.15s ease-in-out infinite;
+    user-select: none;
+    pointer-events: none;
+}
+
+
+
+

@@ -1,2 +1,6 @@
 /.vs
-/src/obj
+bin/
+obj/
+dist/
+src-tauri/target/
+src-tauri/gen/

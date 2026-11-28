@@ -1,0 +1,10 @@
+{
+  "serverLibraryPath": "J:\\server_creation_tool_servers",
+  "language": "English",
+  "autoCheckUpdates": false,
+  "closeToTray": false,
+  "runOnStartup": false,
+  "defaultTextEditor": "notepad.exe",
+  "favorites": [],
+  "startupServers": {}
+}
